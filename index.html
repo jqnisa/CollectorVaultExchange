@@ -1,181 +1,875 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Collector Vault Exchange</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collector Vault Exchange</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
 <div class="app">
-  <header class="topbar">
-    <nav class="nav">
-      <div class="brand"><div class="brand-mark">◆</div><div>COLLECTOR <span>VAULT</span></div></div>
-      <div class="navlinks">
-        <a class="active" href="#home">Home</a>
-        <a href="#marketplace">Marketplace</a>
-        <a href="#how-it-works">How it works</a>
-      </div>
-      <div class="nav-user">Welcome, Collector</div>
-    </nav>
-  </header>
 
-  <main id="home">
-    <section class="hero">
-      <div>
-        <div class="eyebrow">Your collection, your next adventure</div>
-        <h1>Trade collectibles.<br>Find your next treasure.</h1>
-        <p>Discover collectibles from fellow collectors and exchange the items you love. No cash needed — just fair trades and great finds.</p>
-        <button class="btn btn-white" onclick="document.getElementById('marketplace').scrollIntoView({behavior:'smooth'})">Explore marketplace&nbsp; →</button>
-        <button class="btn" style="background:#ffffff20;color:#fff;border:1px solid #ffffff55;margin-left:7px" onclick="openAddModal()">＋ List an item</button>
-      </div>
-      <div class="hero-art" aria-hidden="true">🃏</div>
-    </section>
+    <!-- NAVIGATION BAR -->
+    <header class="topbar">
+        <nav class="nav">
 
-    <section class="stats" aria-label="Marketplace statistics">
-      <div class="stat"><div class="stat-label">Available collectibles</div><div class="stat-value" id="availableCount">0</div></div>
-      <div class="stat"><div class="stat-label">Categories</div><div class="stat-value" id="categoryCount">0</div></div>
-      <div class="stat"><div class="stat-label">Items listed</div><div class="stat-value" id="totalCount">0</div></div>
-    </section>
+            <div class="brand">
+                <div class="brand-mark">◆</div>
+                <div>COLLECTOR <span>VAULT</span></div>
+            </div>
 
-    <section id="marketplace">
-      <div class="section-head">
-        <div><h2>Explore collectibles</h2><p>Find something you would love to trade for.</p></div>
-        <button class="btn btn-primary" onclick="openAddModal()">＋ Add collectible</button>
-      </div>
-      <div class="filters">
-        <div class="search"><input id="searchInput" type="search" placeholder="Search collectibles..." aria-label="Search collectibles"></div>
-        <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
-        <select id="conditionFilter" aria-label="Filter by condition">
-          <option value="">All conditions</option><option>Excellent</option><option>Good</option><option>Fair</option>
-        </select>
-      </div>
-      <div class="grid" id="itemGrid"></div>
-    </section>
+            <div class="navlinks">
+                <a class="active" href="#home">Home</a>
+                <a href="#marketplace">Marketplace</a>
+                <a href="#how-it-works">How it works</a>
+            </div>
 
-    <section id="how-it-works" class="notice">
-      <strong>How it works:</strong> Browse available collectibles, choose an item you are interested in, and contact its owner to propose an item-for-item exchange. Always confirm item condition and trade details with the other collector before arranging delivery.
-      <br><br><strong>Project demo:</strong> This version uses browser storage for demonstration. It does not yet create real user accounts, submit trades to Oracle, or enforce database-level item locking.
-    </section>
-  </main>
-  <footer>© 2026 Collector Vault Exchange · Collect. Connect. Trade.</footer>
+            <div class="nav-user">
+                Welcome, Collector
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main id="home">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div>
+                <div class="eyebrow">
+                    Your collection, your next adventure
+                </div>
+
+                <h1>
+                    Trade collectibles.<br>
+                    Find your next treasure.
+                </h1>
+
+                <p>
+                    Discover collectibles from fellow collectors
+                    and exchange the items you love. No cash needed
+                    — just fair trades and great finds.
+                </p>
+
+                <button
+                    class="btn btn-white"
+                    onclick="document.getElementById('marketplace').scrollIntoView({behavior:'smooth'})">
+                    Explore marketplace →
+                </button>
+
+                <button
+                    class="btn"
+                    style="background:#ffffff20;color:#fff;border:1px solid #ffffff55;margin-left:7px"
+                    onclick="openAddModal()">
+                    + List an item
+                </button>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                🃏
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat">
+                <div class="stat-label">
+                    Available collectibles
+                </div>
+
+                <div class="stat-value" id="availableCount">
+                    0
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">
+                    Categories
+                </div>
+
+                <div class="stat-value" id="categoryCount">
+                    0
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">
+                    Items listed
+                </div>
+
+                <div class="stat-value" id="totalCount">
+                    0
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- MARKETPLACE -->
+        <section id="marketplace">
+
+            <div class="section-head">
+
+                <div>
+                    <h2>Explore collectibles</h2>
+
+                    <p>
+                        Find something you would love to trade for.
+                    </p>
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="openAddModal()">
+                    + Add collectible
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="filters">
+
+                <div class="search">
+                    <input
+                        id="searchInput"
+                        type="search"
+                        placeholder="Search collectibles..."
+                        aria-label="Search collectibles">
+                </div>
+
+                <select id="categoryFilter">
+                    <option value="">All categories</option>
+                </select>
+
+                <select id="conditionFilter">
+                    <option value="">All conditions</option>
+                    <option>Excellent</option>
+                    <option>Good</option>
+                    <option>Fair</option>
+                </select>
+
+            </div>
+
+
+            <!-- COLLECTIBLE ITEMS -->
+            <div class="grid" id="itemGrid"></div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section id="how-it-works" class="notice">
+
+            <strong>How it works:</strong>
+
+            Browse available collectibles, choose an item
+            you are interested in, and contact its owner to
+            propose an item-for-item exchange.
+
+            Always confirm item condition and trade details
+            with the other collector before arranging delivery.
+
+            <br><br>
+
+            <strong>Project demo:</strong>
+
+            This version uses browser storage for demonstration.
+            It does not yet create real user accounts, submit
+            trades to Oracle, or enforce database-level item locking.
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Collector Vault Exchange · Collect. Connect. Trade.
+    </footer>
+
 </div>
 
-<div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal">
-    <div class="modal-head"><h2 id="modalTitle">List a collectible</h2><button class="close" onclick="closeAddModal()" aria-label="Close">×</button></div>
-    <form id="addForm">
-      <div class="field"><label for="itemTitle">Item title *</label><input id="itemTitle" maxlength="30" required placeholder="e.g. Pokémon Card"></div>
-      <div class="field"><label for="itemCategory">Category *</label>
-        <select id="itemCategory" required>
-          <option value="">Choose a category</option><option>Trading Cards</option><option>Coins</option><option>Stamps</option><option>Figures</option><option>Comics</option><option>Vintage Toys</option><option>Posters</option><option>Watches</option><option>Memorabilia</option><option>Art Prints</option>
-        </select>
-      </div>
-      <div class="field"><label for="itemCondition">Condition</label><select id="itemCondition"><option>Excellent</option><option>Good</option><option>Fair</option></select></div>
-      <div class="field"><label for="itemValue">Estimated value (RM)</label><input id="itemValue" type="number" min="0" step="0.01" placeholder="e.g. 150.00"></div>
-      <div class="field"><label for="itemDetails">Item details</label><textarea id="itemDetails" maxlength="100" placeholder="Describe your collectible..."></textarea></div>
-      <div class="form-actions"><button type="button" class="btn btn-outline" onclick="closeAddModal()">Cancel</button><button class="btn btn-primary" type="submit">Add item</button></div>
-    </form>
-  </div>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-  // Demonstration data based on the sample collectible records in the project report.
-  const starterItems = [
-    {id:'I101', title:'Pokemon Card', category:'Trading Cards', condition:'Excellent', value:150, details:'Rare Pokemon card', owner:'Mei', status:'Available', icon:'🃏'},
-    {id:'I102', title:'Anime Figure', category:'Figures', condition:'Good', value:200, details:'Limited edition figure', owner:'Hakim', status:'Available', icon:'🧸'},
-    {id:'I103', title:'Old Coin', category:'Coins', condition:'Fair', value:80, details:'Vintage collectible coin', owner:'Jason', status:'Available', icon:'🪙'},
-    {id:'I105', title:'Vintage Stamp', category:'Stamps', condition:'Good', value:50, details:'Old postage stamp', owner:'Nadia', status:'Available', icon:'✉️'},
-    {id:'I106', title:'YuGiOh Card', category:'Trading Cards', condition:'Excellent', value:180, details:'Rare trading card', owner:'Sara', status:'Available', icon:'🎴'},
-    {id:'I108', title:'Vintage Watch', category:'Watches', condition:'Fair', value:300, details:'Old wristwatch', owner:'Daniel', status:'Available', icon:'⌚'},
-    {id:'I109', title:'Movie Poster', category:'Posters', condition:'Excellent', value:110, details:'Limited edition poster', owner:'Amir', status:'Available', icon:'🖼️'},
-    {id:'I110', title:'Concert Badge', category:'Memorabilia', condition:'Good', value:45, details:'Rare concert badge', owner:'Aina', status:'Available', icon:'🎟️'}
-  ];
+<!-- ADD COLLECTIBLE MODAL -->
+<div
+    class="modal-backdrop"
+    id="addModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle">
 
-  let items = JSON.parse(localStorage.getItem('cve_items') || 'null') || starterItems;
-  const icons = {'Trading Cards':'🃏','Coins':'🪙','Stamps':'✉️','Figures':'🧸','Comics':'📚','Vintage Toys':'🚗','Posters':'🖼️','Watches':'⌚','Memorabilia':'🎟️','Art Prints':'🎨'};
+    <div class="modal">
 
-  function saveItems() { localStorage.setItem('cve_items', JSON.stringify(items)); }
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  }
-  function renderItems() {
-    const query = document.getElementById('searchInput').value.trim().toLowerCase();
-    const category = document.getElementById('categoryFilter').value;
-    const condition = document.getElementById('conditionFilter').value;
-    const filtered = items.filter(item =>
-      item.status === 'Available' &&
-      (item.title.toLowerCase().includes(query) || item.category.toLowerCase().includes(query) || item.owner.toLowerCase().includes(query)) &&
-      (!category || item.category === category) &&
-      (!condition || item.condition === condition)
-    );
-    document.getElementById('itemGrid').innerHTML = filtered.length ? filtered.map(item => `
-      <article class="item-card">
-        <div class="item-art">${icons[item.category] || '🎁'}</div>
-        <div class="item-info">
-          <div class="category">${escapeHTML(item.category)}</div>
-          <h3>${escapeHTML(item.title)}</h3>
-          <div class="item-meta">Owned by ${escapeHTML(item.owner)} · ${escapeHTML(item.condition || 'Not specified')}</div>
-          <div class="item-bottom">
-            <span class="value">RM ${Number(item.value || 0).toFixed(2)}</span>
-            <button class="btn btn-primary btn-small" onclick="proposeTrade('${escapeHTML(item.id)}')">Propose trade</button>
-          </div>
+        <div class="modal-head">
+
+            <h2 id="modalTitle">
+                List a collectible
+            </h2>
+
+            <button
+                class="close"
+                onclick="closeAddModal()"
+                aria-label="Close">
+                ×
+            </button>
+
         </div>
-      </article>`).join('') : '<div class="empty">No available collectibles match your search. Try another keyword or category.</div>';
 
-    document.getElementById('availableCount').textContent = items.filter(i => i.status === 'Available').length;
-    document.getElementById('totalCount').textContent = items.length;
-    document.getElementById('categoryCount').textContent = new Set(items.map(i => i.category)).size;
-  }
 
-  function populateCategories() {
+        <!-- ADD ITEM FORM -->
+        <form id="addForm">
+
+            <div class="field">
+                <label for="itemTitle">
+                    Item title *
+                </label>
+
+                <input
+                    id="itemTitle"
+                    maxlength="30"
+                    required
+                    placeholder="e.g. Pokémon Card">
+            </div>
+
+
+            <div class="field">
+                <label for="itemCategory">
+                    Category *
+                </label>
+
+                <select id="itemCategory" required>
+
+                    <option value="">
+                        Choose a category
+                    </option>
+
+                    <option>Trading Cards</option>
+                    <option>Coins</option>
+                    <option>Stamps</option>
+                    <option>Figures</option>
+                    <option>Comics</option>
+                    <option>Vintage Toys</option>
+                    <option>Posters</option>
+                    <option>Watches</option>
+                    <option>Memorabilia</option>
+                    <option>Art Prints</option>
+
+                </select>
+            </div>
+
+
+            <div class="field">
+                <label for="itemCondition">
+                    Condition
+                </label>
+
+                <select id="itemCondition">
+                    <option>Excellent</option>
+                    <option>Good</option>
+                    <option>Fair</option>
+                </select>
+            </div>
+
+
+            <div class="field">
+                <label for="itemValue">
+                    Estimated value (RM)
+                </label>
+
+                <input
+                    id="itemValue"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="e.g. 150.00">
+            </div>
+
+
+            <div class="field">
+                <label for="itemDetails">
+                    Item details
+                </label>
+
+                <textarea
+                    id="itemDetails"
+                    maxlength="100"
+                    placeholder="Describe your collectible...">
+                </textarea>
+            </div>
+
+
+            <div class="form-actions">
+
+                <button
+                    type="button"
+                    class="btn btn-outline"
+                    onclick="closeAddModal()">
+                    Cancel
+                </button>
+
+                <button
+                    class="btn btn-primary"
+                    type="submit">
+                    Add item
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- NOTIFICATION -->
+<div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite">
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+// SAMPLE COLLECTIBLE DATA
+// Based on the project report.
+
+const starterItems = [
+
+    {
+        id: 'I101',
+        title: 'Pokemon Card',
+        category: 'Trading Cards',
+        condition: 'Excellent',
+        value: 150,
+        details: 'Rare Pokemon card',
+        owner: 'Mei',
+        status: 'Available'
+    },
+
+    {
+        id: 'I102',
+        title: 'Anime Figure',
+        category: 'Figures',
+        condition: 'Good',
+        value: 200,
+        details: 'Limited edition figure',
+        owner: 'Hakim',
+        status: 'Available'
+    },
+
+    {
+        id: 'I103',
+        title: 'Old Coin',
+        category: 'Coins',
+        condition: 'Fair',
+        value: 80,
+        details: 'Vintage collectible coin',
+        owner: 'Jason',
+        status: 'Available'
+    },
+
+    {
+        id: 'I105',
+        title: 'Vintage Stamp',
+        category: 'Stamps',
+        condition: 'Good',
+        value: 50,
+        details: 'Old postage stamp',
+        owner: 'Nadia',
+        status: 'Available'
+    },
+
+    {
+        id: 'I106',
+        title: 'YuGiOh Card',
+        category: 'Trading Cards',
+        condition: 'Excellent',
+        value: 180,
+        details: 'Rare trading card',
+        owner: 'Sara',
+        status: 'Available'
+    },
+
+    {
+        id: 'I108',
+        title: 'Vintage Watch',
+        category: 'Watches',
+        condition: 'Fair',
+        value: 300,
+        details: 'Old wristwatch',
+        owner: 'Daniel',
+        status: 'Available'
+    },
+
+    {
+        id: 'I109',
+        title: 'Movie Poster',
+        category: 'Posters',
+        condition: 'Excellent',
+        value: 110,
+        details: 'Limited edition poster',
+        owner: 'Amir',
+        status: 'Available'
+    },
+
+    {
+        id: 'I110',
+        title: 'Concert Badge',
+        category: 'Memorabilia',
+        condition: 'Good',
+        value: 45,
+        details: 'Rare concert badge',
+        owner: 'Aina',
+        status: 'Available'
+    }
+
+];
+
+
+// LOAD DATA FROM BROWSER STORAGE
+
+let items = JSON.parse(
+    localStorage.getItem('cve_items') || 'null'
+) || starterItems;
+
+
+// CATEGORY ICONS
+
+const icons = {
+
+    'Trading Cards': '🃏',
+    'Coins': '🪙',
+    'Stamps': '✉️',
+    'Figures': '🧸',
+    'Comics': '📚',
+    'Vintage Toys': '🚗',
+    'Posters': '🖼️',
+    'Watches': '⌚',
+    'Memorabilia': '🎟️',
+    'Art Prints': '🎨'
+
+};
+
+
+// SAVE ITEMS
+
+function saveItems() {
+
+    localStorage.setItem(
+        'cve_items',
+        JSON.stringify(items)
+    );
+
+}
+
+
+// PREVENT HTML INJECTION
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, char => ({
+
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+
+    }[char]));
+
+}
+
+
+// DISPLAY COLLECTIBLES
+
+function renderItems() {
+
+    const query = document
+        .getElementById('searchInput')
+        .value.trim().toLowerCase();
+
+    const category = document
+        .getElementById('categoryFilter')
+        .value;
+
+    const condition = document
+        .getElementById('conditionFilter')
+        .value;
+
+
+    const filtered = items.filter(item =>
+
+        item.status === 'Available' &&
+
+        (
+            item.title.toLowerCase().includes(query) ||
+            item.category.toLowerCase().includes(query) ||
+            item.owner.toLowerCase().includes(query)
+        ) &&
+
+        (!category || item.category === category) &&
+
+        (!condition || item.condition === condition)
+
+    );
+
+
+    const itemGrid = document.getElementById('itemGrid');
+
+
+    if (filtered.length > 0) {
+
+        itemGrid.innerHTML = filtered.map(item => `
+
+            <article class="item-card">
+
+                <div class="item-art">
+                    ${icons[item.category] || '🎁'}
+                </div>
+
+                <div class="item-info">
+
+                    <div class="category">
+                        ${escapeHTML(item.category)}
+                    </div>
+
+                    <h3>
+                        ${escapeHTML(item.title)}
+                    </h3>
+
+                    <div class="item-meta">
+                        Owned by ${escapeHTML(item.owner)}
+                        · ${escapeHTML(item.condition || 'Not specified')}
+                    </div>
+
+                    <div class="item-bottom">
+
+                        <span class="value">
+                            RM ${Number(item.value || 0).toFixed(2)}
+                        </span>
+
+                        <button
+                            class="btn btn-primary btn-small"
+                            onclick="proposeTrade('${escapeHTML(item.id)}')">
+
+                            Propose trade
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `).join('');
+
+    } else {
+
+        itemGrid.innerHTML = `
+
+            <div class="empty">
+
+                No available collectibles match your search.
+                Try another keyword or category.
+
+            </div>
+
+        `;
+
+    }
+
+
+    // UPDATE STATISTICS
+
+    document.getElementById('availableCount').textContent =
+
+        items.filter(item => item.status === 'Available').length;
+
+
+    document.getElementById('totalCount').textContent =
+
+        items.length;
+
+
+    document.getElementById('categoryCount').textContent =
+
+        new Set(items.map(item => item.category)).size;
+
+}
+
+
+// POPULATE CATEGORY FILTER
+
+function populateCategories() {
+
     const select = document.getElementById('categoryFilter');
-    const categories = [...new Set(items.map(i => i.category))].sort();
-    select.innerHTML = '<option value="">All categories</option>' + categories.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
-  }
 
-  function openAddModal() { document.getElementById('addModal').classList.add('show'); document.getElementById('itemTitle').focus(); }
-  function closeAddModal() { document.getElementById('addModal').classList.remove('show'); }
-  function showToast(message) {
+    const categories = [
+
+        ...new Set(items.map(item => item.category))
+
+    ].sort();
+
+
+    select.innerHTML =
+
+        '<option value="">All categories</option>' +
+
+        categories.map(category => `
+
+            <option value="${escapeHTML(category)}">
+                ${escapeHTML(category)}
+            </option>
+
+        `).join('');
+
+}
+
+
+// OPEN ADD ITEM MODAL
+
+function openAddModal() {
+
+    document
+        .getElementById('addModal')
+        .classList.add('show');
+
+    document
+        .getElementById('itemTitle')
+        .focus();
+
+}
+
+
+// CLOSE ADD ITEM MODAL
+
+function closeAddModal() {
+
+    document
+        .getElementById('addModal')
+        .classList.remove('show');
+
+}
+
+
+// DISPLAY NOTIFICATION
+
+function showToast(message) {
+
     const toast = document.getElementById('toast');
-    toast.textContent = message; toast.style.display = 'block';
+
+    toast.textContent = message;
+
+    toast.style.display = 'block';
+
+
     clearTimeout(window.toastTimer);
-    window.toastTimer = setTimeout(() => toast.style.display = 'none', 3000);
-  }
-  function proposeTrade(id) {
-    const item = items.find(i => i.id === id);
+
+
+    window.toastTimer = setTimeout(() => {
+
+        toast.style.display = 'none';
+
+    }, 3000);
+
+}
+
+
+// PROPOSE TRADE
+
+function proposeTrade(id) {
+
+    const item = items.find(item => item.id === id);
+
     if (!item) return;
-    showToast(`Demo: trade proposal for ${item.title} selected. Backend connection is needed to submit it.`);
-  }
 
-  document.getElementById('addForm').addEventListener('submit', event => {
-    event.preventDefault();
-    const title = document.getElementById('itemTitle').value.trim();
-    const category = document.getElementById('itemCategory').value;
-    const value = Number(document.getElementById('itemValue').value || 0);
-    if (!title || !category || value < 0) return;
-    const nextNumber = Math.max(110, ...items.map(i => Number(String(i.id).replace(/\D/g,'')) || 0)) + 1;
-    items.unshift({
-      id:'I' + nextNumber, title, category,
-      condition:document.getElementById('itemCondition').value,
-      value, details:document.getElementById('itemDetails').value.trim(),
-      owner:'You', status:'Available', icon:icons[category] || '🎁'
+
+    showToast(
+
+        `Demo: Trade proposal for ${item.title} selected. Backend connection is needed to submit it.`
+
+    );
+
+}
+
+
+// ADD COLLECTIBLE FORM
+
+document
+    .getElementById('addForm')
+    .addEventListener('submit', function(event) {
+
+        event.preventDefault();
+
+
+        const title = document
+            .getElementById('itemTitle')
+            .value.trim();
+
+
+        const category = document
+            .getElementById('itemCategory')
+            .value;
+
+
+        const value = Number(
+
+            document.getElementById('itemValue').value || 0
+
+        );
+
+
+        if (!title || !category || value < 0) {
+
+            return;
+
+        }
+
+
+        // GENERATE NEW ITEM ID
+
+        const nextNumber = Math.max(
+
+            110,
+
+            ...items.map(item =>
+
+                Number(
+
+                    String(item.id).replace(/\D/g, '')
+
+                ) || 0
+
+            )
+
+        ) + 1;
+
+
+        // CREATE NEW COLLECTIBLE
+
+        items.unshift({
+
+            id: 'I' + nextNumber,
+
+            title: title,
+
+            category: category,
+
+            condition: document
+                .getElementById('itemCondition')
+                .value,
+
+            value: value,
+
+            details: document
+                .getElementById('itemDetails')
+                .value.trim(),
+
+            owner: 'You',
+
+            status: 'Available'
+
+        });
+
+
+        // SAVE AND REFRESH
+
+        saveItems();
+
+        populateCategories();
+
+        renderItems();
+
+
+        // RESET FORM
+
+        event.target.reset();
+
+        closeAddModal();
+
+
+        showToast(
+
+            'Your collectible has been added to this demo marketplace.'
+
+        );
+
     });
-    saveItems(); populateCategories(); renderItems(); event.target.reset(); closeAddModal();
-    showToast('Your collectible has been added to this demo marketplace.');
-  });
 
-  document.getElementById('searchInput').addEventListener('input', renderItems);
-  document.getElementById('categoryFilter').addEventListener('change', renderItems);
-  document.getElementById('conditionFilter').addEventListener('change', renderItems);
-  document.getElementById('addModal').addEventListener('click', event => {
-    if (event.target.id === 'addModal') closeAddModal();
-  });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeAddModal(); });
 
-  populateCategories();
-  renderItems();
+// SEARCH FUNCTION
+
+document
+    .getElementById('searchInput')
+    .addEventListener('input', renderItems);
+
+
+// CATEGORY FILTER
+
+document
+    .getElementById('categoryFilter')
+    .addEventListener('change', renderItems);
+
+
+// CONDITION FILTER
+
+document
+    .getElementById('conditionFilter')
+    .addEventListener('change', renderItems);
+
+
+// CLOSE MODAL WHEN CLICKING OUTSIDE
+
+document
+    .getElementById('addModal')
+    .addEventListener('click', function(event) {
+
+        if (event.target.id === 'addModal') {
+
+            closeAddModal();
+
+        }
+
+    });
+
+
+// CLOSE MODAL WITH ESCAPE KEY
+
+document.addEventListener('keydown', function(event) {
+
+    if (event.key === 'Escape') {
+
+        closeAddModal();
+
+    }
+
+});
+
+
+// INITIALIZE WEBSITE
+
+populateCategories();
+
+renderItems();
+
 </script>
+
 </body>
 </html>
