@@ -1,0 +1,394 @@
+
+/* =====================================
+   COLLECTOR VAULT EXCHANGE
+   Main Website Styling
+===================================== */
+
+:root {
+    --primary: #6652d9;
+    --primary-dark: #4f3db5;
+    --dark: #17182b;
+    --text: #25263a;
+    --muted: #777b91;
+    --background: #f6f7fc;
+    --white: #ffffff;
+    --border: #e7e8f0;
+    --success: #16875d;
+    --radius: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* MAIN APP */
+
+.app {
+    min-height: 100vh;
+}
+
+/* NAVIGATION BAR */
+
+.topbar {
+    background: var(--white);
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navlinks {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.navlinks a {
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navlinks a:hover {
+    color: var(--primary);
+}
+
+/* HERO SECTION */
+
+.hero {
+    margin: 35px auto;
+    width: 86%;
+    padding: 65px 55px;
+    border-radius: 24px;
+    background: linear-gradient(
+        120deg,
+        #211c48,
+        #5141a8,
+        #8068dc
+    );
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 550px;
+    color: #e4e0ff;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+/* BUTTONS */
+
+button,
+.btn {
+    border: none;
+    cursor: pointer;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.btn-primary,
+.hero button {
+    background: var(--primary);
+    color: white;
+}
+
+.hero button {
+    background: white;
+    color: var(--primary-dark);
+}
+
+button:hover,
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* STATISTICS */
+
+.stats {
+    width: 86%;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat {
+    background: var(--white);
+    padding: 25px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(25, 25, 60, 0.04);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 8px;
+}
+
+/* MARKETPLACE */
+
+#marketplace {
+    width: 86%;
+    margin: 55px auto;
+}
+
+#marketplace h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+#marketplace p {
+    color: var(--muted);
+}
+
+/* FILTERS AND SEARCH */
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.filters input,
+.filters select,
+input,
+select,
+textarea {
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    outline: none;
+}
+
+.filters input:focus,
+.filters select:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(102, 82, 217, 0.1);
+}
+
+/* COLLECTIBLE GRID */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 25px;
+}
+
+.item-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(25, 25, 60, 0.04);
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(25, 25, 60, 0.1);
+}
+
+.item-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.item-card h3 {
+    padding: 15px 18px 5px;
+    font-size: 18px;
+}
+
+.item-card p {
+    padding: 0 18px 15px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 15, 35, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 200;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 18px;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+    width: 100%;
+    margin: 8px 0 16px;
+}
+
+/* TOAST MESSAGE */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--dark);
+    color: white;
+    padding: 15px 22px;
+    border-radius: 10px;
+    display: none;
+    z-index: 300;
+}
+
+.toast.show {
+    display: block;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+    margin-top: 60px;
+}
+
+footer p {
+    color: #c4c4d2;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding: 45px 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav,
+    .navlinks {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero {
+        width: 90%;
+        padding: 35px 22px;
+    }
+
+    .stats {
+        width: 90%;
+        grid-template-columns: 1fr;
+    }
+
+    #marketplace {
+        width: 90%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
