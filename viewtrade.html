@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collector Vault — View Trades</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="view">
+  <a class="skip-link" href="#main">Skip to trade dashboard</a>
+  <header class="navbar">
+    <a class="brand" href="index.html"><span class="brand-icon">✦</span><span>COLLECTOR<br>VAULT.</span></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link active" aria-current="page" href="viewtrade.html">View trade</a>
+      <a class="nav-add" href="addtrade.html">+ Add trade</a>
+    </nav>
+  </header>
+  <main class="inner-page shell" id="main">
+    <div class="page-heading dashboard-heading"><div><span class="eyebrow">THE TRADE DESK</span><h1>Your trades<span class="accent">.</span></h1><p>View, manage and keep track of collectible trade offers.</p></div><a class="button button-green" href="addtrade.html">+ New trade</a></div>
+    <p class="preview-note">Design preview — the real statistics and trade records will be populated by APEX reports and SQL.</p>
+    <section class="stats-grid" aria-label="Trade overview">
+      <div class="stat-card"><span>Total trades</span><strong id="total-trades">—</strong></div>
+      <div class="stat-card orange-stat"><span>Pending</span><strong id="pending-trades">—</strong></div>
+      <div class="stat-card green-stat"><span>Completed</span><strong id="completed-trades">—</strong></div>
+      <div class="stat-card"><span>Cancelled</span><strong id="cancelled-trades">—</strong></div>
+    </section>
+    <section class="user-stat">
+      <div><h2>Collector activity</h2><p>Completed trades involving a selected collector.</p></div>
+      <label class="sr-only" for="stats-user">Select collector</label><select id="stats-user" disabled><option>Select collector</option></select>
+      <strong><span id="user-trade-count">—</span> <small>completed</small></strong>
+    </section>
+    <section class="dashboard" aria-labelledby="trade-list-title">
+      <div class="dashboard-top"><h2 id="trade-list-title">All trade offers</h2>
+        <div class="dashboard-filters"><label class="search-field"><span aria-hidden="true">⌕</span><input id="trade-search" type="search" disabled aria-label="Search trade offers" placeholder="Search trades..."></label><select disabled id="trade-status-filter" aria-label="Filter trade status"><option value="all">All statuses</option><option>Pending</option><option>Completed</option><option>Cancelled</option></select></div>
+      </div>
+      <div class="table-scroll"><table class="trade-table"><thead><tr><th>Trade ID</th><th>Initiator</th><th>Receiver</th><th>Due date</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+          <tr>
+            <td>Example ID</td>
+            <td>Collector 1</td>
+            <td>Collector 2</td>
+            <td>—</td>
+            <td><span class="status pending">Pending</span></td>
+            <td>
+              <div class="table-actions">
+                <button class="table-action" type="button" disabled>View / Edit</button>
+                <button class="table-action delete" type="button" disabled>Delete</button>
+              </div>
+            </td>
+          </tr>
+        </tbody></table></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-content"><a class="brand footer-brand" href="index.html"><span class="brand-icon">✦</span><span>COLLECTOR<br>VAULT.</span></a><p>Made for collectors, by collectors.</p><span>© 2026 Collector Vault</span></div></footer>
+</body>
+</html>

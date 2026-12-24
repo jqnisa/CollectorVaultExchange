@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collector Vault — Add Trade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="add">
+  <a class="skip-link" href="#main">Skip to trade form</a>
+  <header class="navbar">
+    <a class="brand" href="index.html"><span class="brand-icon">✦</span><span>COLLECTOR<br>VAULT.</span></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="viewtrade.html">View trade</a>
+      <a class="nav-add active" aria-current="page" href="addtrade.html">+ Add trade</a>
+    </nav>
+  </header>
+  <main class="inner-page shell" id="main">
+    <div class="page-heading"><span class="eyebrow">THE EXCHANGE</span><h1>Make a trade<span class="accent">.</span></h1><p>Choose two collectors and the items you want to exchange.</p></div>
+    <p class="preview-note">Design preview — replace the controls below with native APEX page items. APEX will validate, compare and submit the trade.</p>
+    <section class="trade-form">
+      <div class="trade-pair">
+        <section class="trade-panel">
+          <div class="panel-heading"><span class="number">01</span><h2>You give</h2></div>
+          <label for="initiator">Your collector account</label>
+          <select id="initiator" disabled><option value="">Select a collector</option></select>
+          <label for="initiator-item">Your collectible</label>
+          <select id="initiator-item" disabled><option value="">Select your item</option></select>
+          <div class="trade-preview" id="give-preview"><span>Product photo / item preview</span></div>
+          <div class="preview-price"><span>Estimated value</span><strong id="give-price">—</strong></div>
+        </section>
+        <div class="trade-swap" aria-hidden="true">⇄</div>
+        <section class="trade-panel">
+          <div class="panel-heading"><span class="number">02</span><h2>You receive</h2></div>
+          <label for="receiver">Other collector account</label>
+          <select id="receiver" disabled><option value="">Select a collector</option></select>
+          <label for="receiver-item">Their collectible</label>
+          <select id="receiver-item" disabled><option value="">Select their item</option></select>
+          <div class="trade-preview" id="receive-preview"><span>Product photo / item preview</span></div>
+          <div class="preview-price"><span>Estimated value</span><strong id="receive-price">—</strong></div>
+        </section>
+      </div>
+      <section class="comparison">
+        <div><span class="eyebrow">TRADE VALUE DIFFERENCE</span><h2 id="trade-difference" aria-live="polite">RM —</h2><p id="difference-message">Calculate the difference using your APEX PL/SQL function.</p></div>
+        <div class="due-field"><label for="due-days">Offer valid for (days)</label><input id="due-days" type="number" min="1" max="365" step="1" value="7" disabled><small>Defaults to seven days.</small></div>
+      </section>
+      <div class="form-actions"><a class="button button-outline" href="index.html">← Back to collectibles</a><button class="button button-green" type="button" disabled>Submit trade offer <span aria-hidden="true">↗</span></button></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-content"><a class="brand footer-brand" href="index.html"><span class="brand-icon">✦</span><span>COLLECTOR<br>VAULT.</span></a><p>Made for collectors, by collectors.</p><span>© 2026 Collector Vault</span></div></footer>
+</body>
+</html>
