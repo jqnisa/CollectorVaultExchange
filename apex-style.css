@@ -1660,35 +1660,141 @@ body:has(.cv-native .a-CardView) .cv-apex .section-heading {
         transition: none !important;
     }
 }
+
 /* =========================================================
-   DATABASE-BACKED PRODUCT CARDS — HOME PAGE
-   Region CSS Classes: cv-apex cv-native cv-product-cards
-   Use the Cards Body Advanced Formatting HTML Expression.
+   HOME: CATEGORY FILTERS AND FOUR-COLUMN PRODUCT CARDS
+   Cards region Static ID: cv-products
+   Cards region CSS Classes: cv-apex cv-native cv-product-cards
+   Category Filters region CSS Classes: cv-apex cv-filter-bar
+   Radio Group page item: P1_CATEGORY_FILTER
    ========================================================= */
 
-/* Align the native region with the original collection shell. */
+/* Keep the collection heading and filters close to the cards. */
 
-.cv-apex.cv-native.cv-product-cards {
-    width: min(1220px, calc(100% - 80px));
+body:has(#cv-products) .cv-apex .collection {
+    padding-bottom: 10px;
+}
+
+body:has(#cv-products) .cv-apex .section-heading {
+    margin-bottom: 12px;
+}
+
+/* Use the same centered width for the filters and product grid. */
+
+.cv-apex.cv-filter-bar,
+.cv-apex.cv-native:is(#cv-products, .cv-product-cards) {
+    width: min(1480px, calc(100% - 48px));
+    max-width: none;
     margin-inline: auto;
-    padding: 0 0 60px;
-    background: var(--cream);
-    border-radius: 0;
     border: 0;
+    border-radius: 0;
+    background: var(--cream);
     box-shadow: none;
 }
 
-/* Keep the APEX grid but match the original three-column cards. */
+.cv-apex.cv-filter-bar {
+    padding: 0 0 10px;
+}
 
-.cv-product-cards .a-CardView-region {
+.cv-apex.cv-native:is(#cv-products, .cv-product-cards) {
+    padding: 0 0 60px;
+}
+
+/* APEX Radio Group: pill-shaped, keyboard-accessible categories. */
+
+#P1_CATEGORY_FILTER_CONTAINER .t-Form-inputContainer,
+#P1_CATEGORY_FILTER_CONTAINER .t-Form-itemWrapper,
+#P1_CATEGORY_FILTER {
+    width: 100%;
+    max-width: none;
+}
+
+#P1_CATEGORY_FILTER .apex-item-grid,
+#P1_CATEGORY_FILTER.apex-item-group,
+#P1_CATEGORY_FILTER {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+#P1_CATEGORY_FILTER .apex-item-grid-row {
+    display: contents;
+}
+
+#P1_CATEGORY_FILTER .apex-item-option {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+
+/* Radio buttons remain focusable for keyboard users. */
+
+#P1_CATEGORY_FILTER input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+#P1_CATEGORY_FILTER input[type="radio"] + label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 9px 17px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    background: #e4d6c0;
+    color: var(--ink);
+    font: 700 14px/1.2 var(--body);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
+}
+
+#P1_CATEGORY_FILTER input[type="radio"] + label::before,
+#P1_CATEGORY_FILTER input[type="radio"] + label::after {
+    content: none !important;
+    display: none !important;
+}
+
+#P1_CATEGORY_FILTER input[type="radio"] + label:hover {
+    background: var(--paper);
+}
+
+#P1_CATEGORY_FILTER input[type="radio"]:checked + label {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--cream);
+}
+
+#P1_CATEGORY_FILTER input[type="radio"]:focus-visible + label {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+}
+
+/* Product grid — four cards per row at desktop widths. */
+
+:is(#cv-products, .cv-product-cards) .a-CardView-region {
     width: 100%;
     background: transparent;
 }
 
-.cv-product-cards .a-CardView-items {
+:is(#cv-products, .cv-product-cards) .a-CardView-items {
     display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 22px;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    align-content: start;
+    gap: 20px;
     width: 100%;
     padding: 12px 0 24px;
     margin: 0;
@@ -1696,30 +1802,37 @@ body:has(.cv-native .a-CardView) .cv-apex .section-heading {
     list-style: none;
 }
 
-.cv-product-cards .a-CardView-item {
-    display: flex;
+/* Keep the outer hover area still. Do not stretch other cards
+   to the height of a card whose details are expanded. */
+
+:is(#cv-products, .cv-product-cards) .a-CardView-item {
+    position: relative;
+    display: block !important;
+    align-self: start !important;
     min-width: 0;
     width: auto !important;
-    height: auto;
+    height: auto !important;
+    min-height: 0;
     margin: 0 !important;
+    overflow: visible !important;
 }
 
-/* The body expression includes the image, category, title,
-   metadata and expandable details, so the native header is
-   visually redundant. Do not use this class on other regions. */
+/* Remove the duplicate native title displayed above the photo.
+   The actual item name is already in our custom body expression. */
 
-.cv-product-cards .a-CardView-header,
-.cv-product-cards .a-CardView-media {
+:is(#cv-products, .cv-product-cards) .a-CardView-header,
+:is(#cv-products, .cv-product-cards) .a-CardView-title,
+:is(#cv-products, .cv-product-cards) .a-CardView-media {
     display: none !important;
 }
 
-.cv-apex.cv-native.cv-product-cards .a-CardView {
-    display: flex;
-    flex-direction: column;
-    align-self: stretch;
-    flex: 1;
+.cv-apex.cv-native:is(#cv-products, .cv-product-cards) .a-CardView {
+    display: block !important;
+    flex: none;
     width: 100%;
     min-width: 0;
+    min-height: 0;
+    height: auto !important;
     padding: 12px;
     margin: 0;
     border: 0;
@@ -1729,174 +1842,217 @@ body:has(.cv-native .a-CardView) .cv-apex .section-heading {
     box-shadow: none;
 }
 
-.cv-product-cards .a-CardView-body,
-.cv-product-cards .a-CardView-mainContent {
-    display: flex !important;
-    flex: 1;
-    flex-direction: column;
+:is(#cv-products, .cv-product-cards) .a-CardView-body,
+:is(#cv-products, .cv-product-cards) .a-CardView-mainContent,
+:is(#cv-products, .cv-product-cards) .cv-product-card,
+:is(#cv-products, .cv-product-cards) .card-body {
+    display: block !important;
+    flex: none !important;
     min-width: 0;
-    padding: 0 !important;
-    margin: 0 !important;
+    height: auto !important;
+    min-height: 0;
+    max-height: none !important;
     overflow: visible !important;
     white-space: normal !important;
     -webkit-line-clamp: unset !important;
-    max-height: none !important;
 }
 
-.cv-product-cards .cv-product-card {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
+:is(#cv-products, .cv-product-cards) .a-CardView-body,
+:is(#cv-products, .cv-product-cards) .a-CardView-mainContent {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+:is(#cv-products, .cv-product-cards) .cv-product-card {
     width: 100%;
-    min-width: 0;
     color: var(--cream);
 }
 
-.cv-product-cards .product-image {
-    flex-shrink: 0;
+:is(#cv-products, .cv-product-cards) .product-image {
     aspect-ratio: 1 / 1;
+    width: 100%;
     min-width: 0;
     border-radius: 15px;
 }
 
-.cv-product-cards img.product-image {
+:is(#cv-products, .cv-product-cards) img.product-image {
     display: block;
     object-fit: cover;
 }
 
-.cv-product-cards .card-body {
-    flex: 1;
-    min-width: 0;
+:is(#cv-products, .cv-product-cards) .card-body {
     padding: 17px 8px 8px;
 }
 
-.cv-product-cards .card-category {
+:is(#cv-products, .cv-product-cards) .card-category {
     color: var(--orange);
     font-size: 11px;
     line-height: 1.4;
     margin-bottom: 7px;
 }
 
-.cv-product-cards .card-title {
+:is(#cv-products, .cv-product-cards) .card-title {
     color: var(--lime);
     font-family: var(--heading);
-    font-size: clamp(21px, 2.5vw, 29px);
+    font-size: clamp(20px, 2vw, 29px);
     font-weight: 700;
     line-height: 1.1;
     margin-bottom: 10px;
     overflow-wrap: anywhere;
 }
 
-.cv-product-cards .card-meta {
+:is(#cv-products, .cv-product-cards) .card-meta {
     color: #e6d8c5;
     font-size: 14px;
     margin-bottom: 4px;
     overflow-wrap: anywhere;
 }
 
-.cv-product-cards .card-bottom {
-    margin-top: auto;
+:is(#cv-products, .cv-product-cards) .card-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
     padding-block: 12px;
     border-top: 1px solid #56574f;
 }
 
-.cv-product-cards .card-price {
+:is(#cv-products, .cv-product-cards) .card-price {
     color: var(--cream);
     overflow-wrap: anywhere;
 }
 
-.cv-product-cards .status.available {
+:is(#cv-products, .cv-product-cards) .status.available {
     background: #335133;
     color: #b2e9b2;
 }
 
-/* HTML-only disclosure: expanding View item displays ItemDetails.
-   Opening the details does not navigate or change any database data. */
+/* View item disclosure and real navigation button. */
 
-.cv-product-cards .card-details {
+:is(#cv-products, .cv-product-cards) .card-details {
     margin-top: 10px;
 }
 
-.cv-product-cards .card-details summary {
+:is(#cv-products, .cv-product-cards) .card-details summary {
     list-style: none;
 }
 
-.cv-product-cards .card-details summary::-webkit-details-marker {
+:is(#cv-products, .cv-product-cards) .card-details summary::-webkit-details-marker {
     display: none;
 }
 
-.cv-product-cards .card-details summary::marker {
+:is(#cv-products, .cv-product-cards) .card-details summary::marker {
     content: "";
 }
 
-.cv-product-cards .card-button {
+:is(#cv-products, .cv-product-cards) .card-button {
     color: var(--ink);
     background: var(--cream);
     text-align: left;
 }
 
-.cv-product-cards .card-button:hover,
-.cv-product-cards .card-details[open] .card-button {
-    background: var(--orange);
+:is(#cv-products, .cv-product-cards) .card-button:hover {
+    background: #e4d6c0;
 }
 
-.cv-product-cards .card-details p {
+:is(#cv-products, .cv-product-cards) .card-details[open] .card-button {
+    background: var(--cream);
+}
+
+:is(#cv-products, .cv-product-cards) .card-details summary::after {
+    content: "+";
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1;
+}
+
+:is(#cv-products, .cv-product-cards) .card-details[open] summary::after {
+    content: "−";
+}
+
+:is(#cv-products, .cv-product-cards) .card-details p {
     color: var(--cream);
     font-size: 14px;
     line-height: 1.5;
     overflow-wrap: anywhere;
+    margin-top: 10px;
 }
 
-/* Preserve the stable hover trigger on the stationary grid item. */
+:is(#cv-products, .cv-product-cards) .offer-button {
+    display: inline-flex;
+    margin-top: 12px;
+    max-width: 100%;
+    background: var(--orange);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+:is(#cv-products, .cv-product-cards) .offer-button:hover {
+    background: #ff926c;
+}
+
+/* Lift closed cards only. Avoid a stuck hover/focus offset while
+   opening an item, but preserve the focus outline of its controls. */
+
+.cv-apex.cv-native:is(#cv-products, .cv-product-cards) .a-CardView-item:focus-within .a-CardView {
+    transform: none;
+    box-shadow: none;
+}
 
 @media (hover: hover) and (pointer: fine) {
-    .cv-apex.cv-native.cv-product-cards .a-CardView-item:hover .a-CardView {
-        transform: translateY(-8px);
-        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.18);
+    .cv-apex.cv-native:is(#cv-products, .cv-product-cards) .a-CardView-item:not(:has(.card-details[open])):hover .a-CardView {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
     }
 }
 
-.cv-apex.cv-native.cv-product-cards .a-CardView-item:focus-within .a-CardView {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.18);
+.cv-apex.cv-native:is(#cv-products, .cv-product-cards) .a-CardView-item:has(.card-details[open]) .a-CardView {
+    transform: none;
+    box-shadow: none;
 }
 
-/* Responsive card layout */
+/* Cards and category filters remain responsive. */
+
+@media (max-width: 1100px) {
+    :is(#cv-products, .cv-product-cards) .a-CardView-items {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
 
 @media (max-width: 900px) {
-    .cv-apex.cv-native.cv-product-cards {
-        width: calc(100% - 48px);
-    }
-
-    .cv-product-cards .a-CardView-items {
+    :is(#cv-products, .cv-product-cards) .a-CardView-items {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 }
 
 @media (max-width: 620px) {
-    .cv-apex.cv-native.cv-product-cards {
+    .cv-apex.cv-filter-bar,
+    .cv-apex.cv-native:is(#cv-products, .cv-product-cards) {
         width: calc(100% - 32px);
+    }
+
+    .cv-apex.cv-native:is(#cv-products, .cv-product-cards) {
         padding-bottom: 40px;
     }
 
-    .cv-product-cards .a-CardView-items {
+    :is(#cv-products, .cv-product-cards) .a-CardView-items {
         grid-template-columns: 1fr !important;
         gap: 14px;
     }
 
-    .cv-apex.cv-native.cv-product-cards .a-CardView {
+    .cv-apex.cv-native:is(#cv-products, .cv-product-cards) .a-CardView {
         border-radius: 18px;
     }
 
-    .cv-product-cards .card-price {
+    :is(#cv-products, .cv-product-cards) .card-price {
         font-size: 19px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cv-apex.cv-native.cv-product-cards .a-CardView-item:hover .a-CardView,
-    .cv-apex.cv-native.cv-product-cards .a-CardView-item:focus-within .a-CardView {
-        transform: none;
+    .cv-apex.cv-native:is(#cv-products, .cv-product-cards) .a-CardView-item .a-CardView {
+        transform: none !important;
         transition: none !important;
     }
 }
