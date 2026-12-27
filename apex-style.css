@@ -1498,3 +1498,31 @@ input:disabled,
     font-family: "Space Grotesk", sans-serif;
     font-weight: 700;
 }
+
+/* APEX collectible card hover animation */
+
+.cv-apex.cv-native .a-CardView {
+    cursor: pointer;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.cv-apex.cv-native .a-CardView:hover,
+.cv-apex.cv-native .a-CardView:focus-within {
+    position: relative;
+    z-index: 2;
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.20);
+}
+
+/* Respect accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .cv-apex.cv-native .a-CardView {
+        transition: none;
+    }
+
+    .cv-apex.cv-native .a-CardView:hover {
+        transform: none;
+    }
+}
