@@ -1491,3 +1491,10 @@ input:disabled,
 .cv-apex.cv-native .a-CardView-title {
     color: var(--lime);
 }
+
+.cv-apex h1,
+.cv-apex h2,
+.cv-apex h3 {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+}
