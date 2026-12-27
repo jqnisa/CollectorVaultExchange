@@ -1660,3 +1660,243 @@ body:has(.cv-native .a-CardView) .cv-apex .section-heading {
         transition: none !important;
     }
 }
+/* =========================================================
+   DATABASE-BACKED PRODUCT CARDS — HOME PAGE
+   Region CSS Classes: cv-apex cv-native cv-product-cards
+   Use the Cards Body Advanced Formatting HTML Expression.
+   ========================================================= */
+
+/* Align the native region with the original collection shell. */
+
+.cv-apex.cv-native.cv-product-cards {
+    width: min(1220px, calc(100% - 80px));
+    margin-inline: auto;
+    padding: 0 0 60px;
+    background: var(--cream);
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+}
+
+/* Keep the APEX grid but match the original three-column cards. */
+
+.cv-product-cards .a-CardView-region {
+    width: 100%;
+    background: transparent;
+}
+
+.cv-product-cards .a-CardView-items {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 22px;
+    width: 100%;
+    padding: 12px 0 24px;
+    margin: 0;
+    overflow: visible !important;
+    list-style: none;
+}
+
+.cv-product-cards .a-CardView-item {
+    display: flex;
+    min-width: 0;
+    width: auto !important;
+    height: auto;
+    margin: 0 !important;
+}
+
+/* The body expression includes the image, category, title,
+   metadata and expandable details, so the native header is
+   visually redundant. Do not use this class on other regions. */
+
+.cv-product-cards .a-CardView-header,
+.cv-product-cards .a-CardView-media {
+    display: none !important;
+}
+
+.cv-apex.cv-native.cv-product-cards .a-CardView {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    margin: 0;
+    border: 0;
+    background: var(--dark);
+    color: var(--cream);
+    border-radius: 24px;
+    box-shadow: none;
+}
+
+.cv-product-cards .a-CardView-body,
+.cv-product-cards .a-CardView-mainContent {
+    display: flex !important;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    -webkit-line-clamp: unset !important;
+    max-height: none !important;
+}
+
+.cv-product-cards .cv-product-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    color: var(--cream);
+}
+
+.cv-product-cards .product-image {
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    border-radius: 15px;
+}
+
+.cv-product-cards img.product-image {
+    display: block;
+    object-fit: cover;
+}
+
+.cv-product-cards .card-body {
+    flex: 1;
+    min-width: 0;
+    padding: 17px 8px 8px;
+}
+
+.cv-product-cards .card-category {
+    color: var(--orange);
+    font-size: 11px;
+    line-height: 1.4;
+    margin-bottom: 7px;
+}
+
+.cv-product-cards .card-title {
+    color: var(--lime);
+    font-family: var(--heading);
+    font-size: clamp(21px, 2.5vw, 29px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.cv-product-cards .card-meta {
+    color: #e6d8c5;
+    font-size: 14px;
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+}
+
+.cv-product-cards .card-bottom {
+    margin-top: auto;
+    padding-block: 12px;
+    border-top: 1px solid #56574f;
+}
+
+.cv-product-cards .card-price {
+    color: var(--cream);
+    overflow-wrap: anywhere;
+}
+
+.cv-product-cards .status.available {
+    background: #335133;
+    color: #b2e9b2;
+}
+
+/* HTML-only disclosure: expanding View item displays ItemDetails.
+   Opening the details does not navigate or change any database data. */
+
+.cv-product-cards .card-details {
+    margin-top: 10px;
+}
+
+.cv-product-cards .card-details summary {
+    list-style: none;
+}
+
+.cv-product-cards .card-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.cv-product-cards .card-details summary::marker {
+    content: "";
+}
+
+.cv-product-cards .card-button {
+    color: var(--ink);
+    background: var(--cream);
+    text-align: left;
+}
+
+.cv-product-cards .card-button:hover,
+.cv-product-cards .card-details[open] .card-button {
+    background: var(--orange);
+}
+
+.cv-product-cards .card-details p {
+    color: var(--cream);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Preserve the stable hover trigger on the stationary grid item. */
+
+@media (hover: hover) and (pointer: fine) {
+    .cv-apex.cv-native.cv-product-cards .a-CardView-item:hover .a-CardView {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.18);
+    }
+}
+
+.cv-apex.cv-native.cv-product-cards .a-CardView-item:focus-within .a-CardView {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* Responsive card layout */
+
+@media (max-width: 900px) {
+    .cv-apex.cv-native.cv-product-cards {
+        width: calc(100% - 48px);
+    }
+
+    .cv-product-cards .a-CardView-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 620px) {
+    .cv-apex.cv-native.cv-product-cards {
+        width: calc(100% - 32px);
+        padding-bottom: 40px;
+    }
+
+    .cv-product-cards .a-CardView-items {
+        grid-template-columns: 1fr !important;
+        gap: 14px;
+    }
+
+    .cv-apex.cv-native.cv-product-cards .a-CardView {
+        border-radius: 18px;
+    }
+
+    .cv-product-cards .card-price {
+        font-size: 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cv-apex.cv-native.cv-product-cards .a-CardView-item:hover .a-CardView,
+    .cv-apex.cv-native.cv-product-cards .a-CardView-item:focus-within .a-CardView {
+        transform: none;
+        transition: none !important;
+    }
+}
