@@ -47,7 +47,7 @@
     --body: "DM Sans",sans-serif;
     --nav: "Nunito",sans-serif;
 
-    /* Set this to url("assets/images/background.jpg") after adding your photo. */
+    /* Upload the image under assets/images in Static Application Files. */
     --hero-photo: url("assets/images/Collectible Trading System (1).png");
 }
 
@@ -78,6 +78,7 @@
 
 .cv-apex h1, .cv-apex h2, .cv-apex h3 {
     font-family: var(--heading);
+    font-weight: 700;
     line-height: 1;
 }
 
@@ -143,7 +144,7 @@
 
 .cv-apex .navbar {
     position: fixed;
-    z-index: 100;
+    z-index: 1000;
     top: 18px;
     left: 50%;
     transform: translateX(-50%);
@@ -1444,8 +1445,8 @@
     font-size: 14px;
 }
 
-button:disabled,
-input:disabled,
+.cv-apex button:disabled,
+.cv-apex input:disabled,
 .cv-apex select:disabled {
     cursor: not-allowed;
     opacity: .65;
@@ -1464,7 +1465,96 @@ input:disabled,
     margin-top: 10px;
 }
 
-/* APEX region helpers: apply cv-native to the parent region with native items and buttons. */
+/* =========================================================
+   ORACLE APEX UNIVERSAL THEME INTEGRATION
+   This section only targets the Collector Vault design.
+   Keep the CSS file at the root of Static Application Files.
+   ========================================================= */
+
+/* The custom pages already provide their own page headings.
+   Keep the default title/footer on unrelated pages (e.g. Login). */
+
+body:has(.cv-apex .hero, .cv-apex .page-heading, .cv-page-heading, .cv-apex.cv-native) {
+    --ut-body-content-padding-x: 0px;
+    --ut-body-content-padding-y: 0px;
+    background-color: var(--cream);
+}
+
+body:has(.cv-apex .hero, .cv-apex .page-heading, .cv-page-heading, .cv-apex.cv-native) #t_Body_title,
+body:has(.cv-apex .hero, .cv-apex .page-heading, .cv-page-heading, .cv-apex.cv-native) .t-Footer {
+    display: none !important;
+}
+
+/* Hide the stock header only on custom pages where the floating
+   navigation exists. Keep a working sign-out link in that navbar. */
+
+body:has(.cv-apex .navbar):has(.cv-apex .hero, .cv-apex .page-heading, .cv-page-heading, .cv-apex.cv-native) {
+    --ut-header-height: 0px;
+}
+
+body:has(.cv-apex .navbar):has(.cv-apex .hero, .cv-apex .page-heading, .cv-page-heading, .cv-apex.cv-native) .t-Header {
+    display: none !important;
+}
+
+body:has(.cv-apex .navbar):has(.cv-apex .hero, .cv-apex .page-heading, .cv-page-heading, .cv-apex.cv-native) .t-Body {
+    padding-top: 0 !important;
+}
+
+body:has(.cv-apex .navbar):has(.cv-apex .hero, .cv-apex .page-heading, .cv-page-heading, .cv-apex.cv-native) .t-Body-main {
+    margin-top: 0 !important;
+}
+
+/* Page canvas: remove the default white gutters without changing
+   the native form and report grids inside their regions. */
+
+body:has(.cv-apex .hero, .cv-apex .page-heading, .cv-page-heading, .cv-apex.cv-native) .t-Body-content,
+body:has(.cv-apex .hero, .cv-apex .page-heading, .cv-page-heading, .cv-apex.cv-native) .t-Body-contentInner {
+    background-color: var(--cream);
+}
+
+body:has(.cv-apex .hero, .cv-apex .page-heading, .cv-page-heading, .cv-apex.cv-native) .t-Body-contentInner {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 !important;
+}
+
+body:has(.cv-apex .hero) .t-Body-contentInner > .container {
+    max-width: none;
+    padding-inline: 0;
+}
+
+body:has(.cv-apex .hero) .t-Body-contentInner > .container > .row {
+    margin-inline: 0;
+}
+
+body:has(.cv-apex .hero) .t-Body-contentInner > .container > .row > .col {
+    padding-inline: 0;
+}
+
+/* Keep the floating navbar above the content and card animations. */
+
+.cv-apex:has(.navbar) {
+    background: transparent;
+}
+
+html:has(.cv-apex .navbar) {
+    scroll-padding-top: 110px;
+}
+
+/* The collection heading and Cards region are separate in APEX.
+   Eliminate the standalone page's excessive bottom spacing here. */
+
+body:has(.cv-native .a-CardView) .cv-apex .collection {
+    padding-bottom: 15px;
+}
+
+body:has(.cv-native .a-CardView) .cv-apex .section-heading {
+    margin-bottom: 20px;
+}
+
+/* Native APEX reports, forms and cards */
+
 .cv-page-heading {
     padding-top: 105px;
 }
@@ -1482,47 +1572,91 @@ input:disabled,
     border-radius: 100px;
 }
 
+/* Native Cards: leave room for the lift and shadow.
+   Only the Cards containers are allowed to overflow, not the
+   entire page or report/form regions. */
+
+.cv-native:has(.a-CardView) .t-Region-bodyWrap,
+.cv-native:has(.a-CardView) .t-Region-body,
+.cv-native .a-CardView-region,
+.cv-native .a-CardView-items,
+.cv-native .a-CardView-item {
+    overflow: visible !important;
+}
+
+.cv-native .a-CardView-items {
+    padding-top: 12px;
+    padding-bottom: 24px;
+}
+
+/* The list item remains in place while its inner card moves.
+   This avoids the pointer repeatedly entering/leaving a moving card. */
+
+.cv-native .a-CardView-item {
+    position: relative;
+}
+
 .cv-apex.cv-native .a-CardView {
+    position: relative;
     border-radius: 24px;
     background: var(--dark);
     color: var(--cream);
+    transform: translateY(0);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .cv-apex.cv-native .a-CardView-title {
     color: var(--lime);
-}
-
-.cv-apex h1,
-.cv-apex h2,
-.cv-apex h3 {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: var(--heading);
     font-weight: 700;
 }
 
-/* APEX collectible card hover animation */
-
-.cv-apex.cv-native .a-CardView {
-    cursor: pointer;
-    transition: transform 0.25s ease,
-                box-shadow 0.25s ease;
+.cv-apex.cv-native .a-CardView-subTitle {
+    color: var(--orange);
 }
 
-.cv-apex.cv-native .a-CardView:hover,
-.cv-apex.cv-native .a-CardView:focus-within {
-    position: relative;
-    z-index: 2;
-    transform: translateY(-8px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.20);
+.cv-apex.cv-native .a-CardView-body,
+.cv-apex.cv-native .a-CardView-mainContent,
+.cv-apex.cv-native .a-CardView-subContent,
+.cv-apex.cv-native .a-CardView-secondaryContent {
+    color: var(--cream);
 }
 
-/* Respect accessibility preferences */
-
-@media (prefers-reduced-motion: reduce) {
-    .cv-apex.cv-native .a-CardView {
-        transition: none;
+@media (hover: hover) and (pointer: fine) {
+    .cv-native .a-CardView-item:hover {
+        z-index: 2;
     }
 
-    .cv-apex.cv-native .a-CardView:hover {
+    .cv-apex.cv-native .a-CardView-item:hover .a-CardView {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.18);
+    }
+}
+
+/* Keyboard focus gets the same visual feedback. */
+
+.cv-native .a-CardView-item:focus-within {
+    z-index: 2;
+}
+
+.cv-apex.cv-native .a-CardView-item:focus-within .a-CardView {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* Accessibility and small-screen native region adjustments */
+
+@media (max-width: 620px) {
+    .cv-apex.cv-native {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cv-apex .item-card:hover,
+    .cv-apex.cv-native .a-CardView-item:hover .a-CardView,
+    .cv-apex.cv-native .a-CardView-item:focus-within .a-CardView {
         transform: none;
+        transition: none !important;
     }
 }
