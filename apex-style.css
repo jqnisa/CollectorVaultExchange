@@ -2056,3 +2056,260 @@ body:has(#cv-products) .cv-apex .section-heading {
         transition: none !important;
     }
 }
+
+/* =========================
+   VIEW TRADE HEADING
+========================= */
+
+.cv-trades-heading {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 30px 0;
+}
+
+.cv-eyebrow {
+    color: #176139;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.cv-trades-heading h1 {
+    color: #20211E;
+
+    font-size: clamp(48px, 6vw, 90px);
+    font-weight: 700;
+    line-height: 1.1;
+
+    margin: 15px 0;
+}
+
+.cv-trades-heading h1 span {
+    color: #FF7547;
+}
+
+.cv-heading-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 20px;
+}
+
+.cv-new-trade {
+    display: inline-block;
+
+    background-color: #176139;
+    color: white;
+
+    padding: 12px 22px;
+    border-radius: 30px;
+
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+/* =========================
+   ALL TRADE OFFERS
+========================= */
+
+#cv-trades-report,
+#cv-trade-details,
+#cv-edit-panel,
+#cv-delete-panel {
+    max-width: 1100px;
+
+    margin: 25px auto;
+
+    background-color: #FCF7ED;
+    border: 1px solid #CEC4B3;
+    border-radius: 24px;
+
+    box-shadow: none;
+}
+
+#cv-trades-report .t-Region-header {
+    background: transparent;
+    border: none;
+
+    padding: 15px 20px;
+}
+
+#cv-trades-report .t-Region-title {
+    color: #20211E;
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+#cv-trades-report .a-IRR {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+#cv-trades-report .a-IRR-toolbar {
+    background: transparent;
+    border: none;
+
+    padding: 15px;
+}
+
+
+/* =========================
+   TRADE TABLE
+========================= */
+
+#cv-trades-report .a-IRR-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#cv-trades-report .a-IRR-header {
+    background-color: #E8DECD;
+    border: none;
+}
+
+#cv-trades-report .a-IRR-headerLink {
+    color: #625F55;
+
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+#cv-trades-report .a-IRR-table td {
+    padding: 16px;
+
+    background-color: #FCF7ED;
+    color: #20211E;
+
+    border-bottom: 1px solid #DDD3C3;
+}
+
+#cv-trades-report .a-IRR-table tr:hover td {
+    background-color: #F0E7D7;
+}
+
+
+/* =========================
+   TRADE STATUS BADGES
+========================= */
+
+.cv-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 12px;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    background-color: #E8DECD;
+    color: #625F55;
+}
+
+.cv-status::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    background-color: currentColor;
+    border-radius: 50%;
+}
+
+.cv-status--pending {
+    background-color: #FBD9A5;
+    color: #854D0E;
+}
+
+.cv-status--completed {
+    background-color: #D6ECD2;
+    color: #176139;
+}
+
+.cv-status--cancelled {
+    background-color: #F4D9D6;
+    color: #A13D35;
+}
+
+.cv-status--overdue {
+    background-color: #F8E0D0;
+    color: #A34713;
+}
+
+
+/* =========================
+   TRADE ACTION BUTTONS
+========================= */
+
+.cv-action {
+    display: inline-block;
+
+    padding: 6px 12px;
+    border-radius: 25px;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+
+    border: 1px solid #CEC4B3;
+
+    transition: 0.2s ease;
+}
+
+.cv-view {
+    color: #176139;
+}
+
+.cv-view:hover {
+    background-color: #176139;
+    color: white;
+}
+
+.cv-edit {
+    color: #625F55;
+}
+
+.cv-edit:hover {
+    background-color: #20211E;
+    color: white;
+}
+
+.cv-delete {
+    color: #A13D35;
+    border-color: #D9A5A0;
+}
+
+.cv-delete:hover {
+    background-color: #A13D35;
+    color: white;
+}
+
+
+/* Hide Edit and Delete for non-pending trades */
+
+.cv-edit:not(.status-pending),
+.cv-delete:not(.status-pending) {
+    display: none;
+}
+
+
+/* =========================
+   DELETE CONFIRMATION
+========================= */
+
+.cv-delete-warning h2 {
+    color: #A13D35;
+}
+
+.cv-delete-warning p {
+    color: #625F55;
+}
