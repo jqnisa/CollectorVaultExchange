@@ -2056,3 +2056,571 @@ body:has(#cv-products) .cv-apex .section-heading {
         transition: none !important;
     }
 }
+
+
+
+/* View Trade dashboard */
+
+.cv-apex .dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+}
+
+.cv-apex .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 15px;
+}
+
+.cv-apex .stat-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.cv-apex .stat-card span {
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.cv-apex .stat-card strong {
+    font: 700 60px/1 var(--heading);
+    letter-spacing: -.06em;
+}
+
+.cv-apex .orange-stat {
+    background: #ffdcac;
+    border-color: #efbb7b;
+}
+
+.cv-apex .orange-stat strong {
+    color: #8c4814;
+}
+
+.cv-apex .green-stat {
+    background: #d9edcf;
+    border-color: #b7d4b0;
+}
+
+.cv-apex .green-stat strong {
+    color: var(--green-dark);
+}
+
+.cv-apex .user-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: var(--dark);
+    color: var(--cream);
+    border-radius: 20px;
+    padding: 22px;
+    margin-block: 20px;
+}
+
+.cv-apex .user-stat h2 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.cv-apex .user-stat p {
+    color: #e0d4c4;
+    font-size: 14px;
+}
+
+.cv-apex .user-stat select {
+    width: auto;
+    min-width: 150px;
+    max-width: 260px;
+}
+
+.cv-apex .user-stat strong {
+    font: 700 34px/1 var(--heading);
+    color: var(--lime);
+    white-space: nowrap;
+}
+
+.cv-apex .user-stat small {
+    font: 400 13px/1 var(--body);
+    color: var(--cream);
+}
+
+.cv-apex .dashboard {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 24px;
+    border-radius: 24px;
+}
+
+.cv-apex .dashboard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.cv-apex .dashboard-top h2 {
+    font-size: 28px;
+    letter-spacing: -.04em;
+}
+
+.cv-apex .dashboard-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.cv-apex .dashboard-filters select {
+    width: auto;
+}
+
+.cv-apex .table-scroll {
+    overflow-x: auto;
+}
+
+.cv-apex .trade-table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.cv-apex .trade-table th {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    background: #eadfce;
+}
+
+.cv-apex .trade-table td, .cv-apex .trade-table th {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.cv-apex .trade-table td:first-child {
+    font-weight: 700;
+}
+
+.cv-apex .table-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.cv-apex .table-action {
+    border: 1px solid var(--line);
+    background: transparent;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.cv-apex .table-action:hover {
+    background: #e5d5bc;
+}
+
+.cv-apex .table-action.delete {
+    color: #a23228;
+}
+
+/* Dialogs and trade details */
+
+.cv-apex .dialog {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    width: min(500px,calc(100% - 32px));
+    max-height: 90vh;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 20px 80px #0005;
+}
+
+.cv-apex .dialog::backdrop {
+    background: #111a;
+    backdrop-filter: blur(3px);
+}
+
+.cv-apex .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.cv-apex .dialog-header h2 {
+    font-size: 29px;
+    letter-spacing: -.04em;
+}
+
+.cv-apex .icon-button {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 27px;
+    background: transparent;
+    border: 1px solid var(--line);
+    line-height: 1;
+}
+
+.cv-apex .icon-button:hover {
+    background: #e5d5bc;
+}
+
+.cv-apex .dialog .product-image {
+    width: min(100%,220px);
+    margin-inline: auto;
+}
+
+.cv-apex .dialog h3 {
+    font-size: 24px;
+    margin-block: 16px 8px;
+}
+
+.cv-apex .dialog p {
+    margin-block: 8px;
+}
+
+.cv-apex .dialog .button {
+    margin-top: 14px;
+}
+
+.cv-apex .dialog .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.cv-apex .detail-box {
+    background: #eadfce;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.cv-apex .detail-box span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 5px;
+}
+
+.cv-apex .detail-box strong {
+    display: block;
+    line-height: 1.2;
+}
+
+.cv-apex .edit-status {
+    margin-block: 16px;
+}
+
+.cv-apex .edit-status label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   VIEW TRADE HEADING
+========================= */
+
+.cv-trades-heading {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 30px 0;
+}
+
+.cv-eyebrow {
+    color: #176139;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.cv-trades-heading h1 {
+    color: #20211E;
+
+    font-size: clamp(48px, 6vw, 90px);
+    font-weight: 700;
+    line-height: 1.1;
+
+    margin: 15px 0;
+}
+
+.cv-trades-heading h1 span {
+    color: #FF7547;
+}
+
+.cv-heading-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 20px;
+}
+
+.cv-new-trade {
+    display: inline-block;
+
+    background-color: #176139;
+    color: white;
+
+    padding: 12px 22px;
+    border-radius: 30px;
+
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+/* =========================
+   ALL TRADE OFFERS
+========================= */
+
+#cv-trades-report,
+#cv-trade-details,
+#cv-edit-panel,
+#cv-delete-panel {
+    max-width: 1100px;
+
+    margin: 25px auto;
+
+    background-color: #FCF7ED;
+    border: 1px solid #CEC4B3;
+    border-radius: 24px;
+
+    box-shadow: none;
+}
+
+#cv-trades-report .t-Region-header {
+    background: transparent;
+    border: none;
+
+    padding: 15px 20px;
+}
+
+#cv-trades-report .t-Region-title {
+    color: #20211E;
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+#cv-trades-report .a-IRR {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+#cv-trades-report .a-IRR-toolbar {
+    background: transparent;
+    border: none;
+
+    padding: 15px;
+}
+
+
+/* =========================
+   TRADE TABLE
+========================= */
+
+#cv-trades-report .a-IRR-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#cv-trades-report .a-IRR-header {
+    background-color: #E8DECD;
+    border: none;
+}
+
+#cv-trades-report .a-IRR-headerLink {
+    color: #625F55;
+
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+#cv-trades-report .a-IRR-table td {
+    padding: 16px;
+
+    background-color: #FCF7ED;
+    color: #20211E;
+
+    border-bottom: 1px solid #DDD3C3;
+}
+
+#cv-trades-report .a-IRR-table tr:hover td {
+    background-color: #F0E7D7;
+}
+
+
+/* =========================
+   TRADE STATUS BADGES
+========================= */
+
+.cv-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 12px;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    background-color: #E8DECD;
+    color: #625F55;
+}
+
+.cv-status::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    background-color: currentColor;
+    border-radius: 50%;
+}
+
+.cv-status--pending {
+    background-color: #FBD9A5;
+    color: #854D0E;
+}
+
+.cv-status--completed {
+    background-color: #D6ECD2;
+    color: #176139;
+}
+
+.cv-status--cancelled {
+    background-color: #F4D9D6;
+    color: #A13D35;
+}
+
+.cv-status--overdue {
+    background-color: #F8E0D0;
+    color: #A34713;
+}
+
+
+/* =========================
+   TRADE ACTION BUTTONS
+========================= */
+
+.cv-action {
+    display: inline-block;
+
+    padding: 6px 12px;
+    border-radius: 25px;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+
+    border: 1px solid #CEC4B3;
+
+    transition: 0.2s ease;
+}
+
+.cv-view {
+    color: #176139;
+}
+
+.cv-view:hover {
+    background-color: #176139;
+    color: white;
+}
+
+.cv-edit {
+    color: #625F55;
+}
+
+.cv-edit:hover {
+    background-color: #20211E;
+    color: white;
+}
+
+.cv-delete {
+    color: #A13D35;
+    border-color: #D9A5A0;
+}
+
+.cv-delete:hover {
+    background-color: #A13D35;
+    color: white;
+}
+
+
+/* Hide Edit and Delete for non-pending trades */
+
+.cv-edit:not(.status-pending),
+.cv-delete:not(.status-pending) {
+    display: none;
+}
+
+
+/* =========================
+   DELETE CONFIRMATION
+========================= */
+
+.cv-delete-warning h2 {
+    color: #A13D35;
+}
+
+.cv-delete-warning p {
+    color: #625F55;
+}
+
+/* Trade Item Details */
+
+#cv-trade-details .t-Report-report {
+    width: 100%;
+}
+
+#cv-trade-details .t-Region-header,
+#cv-trade-details .t-Region-body {
+    background-color: #FCF7ED !important;
+}
+
+#cv-trade-details .t-Region-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #20211E;
+}
+
+#cv-trade-details .t-Report-colHead {
+    background-color: #E8DECD;
+    color: #625F55;
+
+    padding: 14px;
+    text-transform: uppercase;
+}
+
+#cv-trade-details .t-Report-cell {
+    padding: 14px;
+
+    background-color: #FCF7ED;
+    border-bottom: 1px solid #DDD3C3;
+}
