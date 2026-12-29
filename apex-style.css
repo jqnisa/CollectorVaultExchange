@@ -2313,3 +2313,35 @@ body:has(#cv-products) .cv-apex .section-heading {
 .cv-delete-warning p {
     color: #625F55;
 }
+
+/* Trade Item Details */
+
+#cv-trade-details .t-Report-report {
+    width: 100%;
+}
+
+#cv-trade-details .t-Region-header,
+#cv-trade-details .t-Region-body {
+    background-color: #FCF7ED !important;
+}
+
+#cv-trade-details .t-Region-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #20211E;
+}
+
+#cv-trade-details .t-Report-colHead {
+    background-color: #E8DECD;
+    color: #625F55;
+
+    padding: 14px;
+    text-transform: uppercase;
+}
+
+#cv-trade-details .t-Report-cell {
+    padding: 14px;
+
+    background-color: #FCF7ED;
+    border-bottom: 1px solid #DDD3C3;
+}
